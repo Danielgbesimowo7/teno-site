@@ -29,18 +29,18 @@ function Hero() {
       .to(one('[data-title]'), { yPercent: desk ? 26 : 12 }, 0)
   })
   return (
-    <section ref={r} className="card on-blue h-[calc(100svh-16px)] max-h-[1000px] min-h-[620px] bg-electric text-white lg:min-h-[600px]">
+    <section ref={r} className="toss card on-blue h-[calc(100svh-16px)] max-h-[1000px] min-h-[620px] bg-electric text-white">
       <div className="absolute inset-0 -z-10" data-deep=""><div className="sky absolute inset-x-0 -top-[6%] bottom-0" data-sky="" /></div>
-      <h1 className="t-hero in relative z-10 pt-[84px] lg:pt-[104px] lg:text-[min(11.4vw,19.5svh,180px)]!" data-title="" aria-label="Built for the pursuit of excellence.">
+      <h1 className="t-hero in relative z-10 pt-[84px] lg:pt-[104px]" data-title="" aria-label="Built for the pursuit of excellence.">
         <span className="hidden lg:block" data-lines="now">Built for the pursuit<br />of excellence</span>
         <span className="block lg:hidden" data-lines="now">Built for<br />the pursuit<br />of excellence</span>
         <HangBall />
       </h1>
       <div aria-hidden="true" className="absolute bottom-0 left-0 hidden h-[72%] w-[62%] bg-[radial-gradient(ellipse_at_12%_72%,#0f49c4_0%,#1457d9f0_34%,#1457d900_72%)] lg:block" />
       <div data-lift="" className="absolute inset-0">
-        <div data-player="" className="absolute left-[14.5%] top-[39%] w-[min(94%,560px)] sm:left-[46%] sm:top-[37%] sm:w-[48%] lg:left-auto lg:right-[2%] lg:top-[27%] lg:w-[min(37%,560px)]">
+        <div data-player="" className="absolute left-[14.5%] top-[39%] w-[min(94%,560px)] sm:left-[46%] sm:top-[37%] sm:w-[48%]">
           <Shot src="/img/server-1100.avif" srcSet="/img/server-600.avif 600w,/img/server-820.avif 820w,/img/server-1100.avif 1100w,/img/server-1660.avif 1660w" sizes="(min-width:1024px) 37vw, (min-resolution: 2.01dppx) 62vw, 94vw" alt="A player looking up at the ball, racket back, about to serve" width="1660" height="3067" fetchPriority="high" draggable={false} />
-          <span data-hang="" className="absolute left-[13.5%] top-[-3%] w-[11%] -translate-x-1/2 lg:hidden"><Ball data-toss="" size={96} className="w-full" /></span>
+          <span data-hang="" className="absolute left-[12%] top-[7.5%] w-[11%] -translate-x-1/2 lg:hidden"><Ball data-toss="" size={96} className="w-full" /></span>
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-[#0a2f8f]/75 to-transparent lg:hidden" />
