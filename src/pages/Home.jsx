@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, isStill, useMotion } from '../lib/motion'
-import { Ball, Btn, Disc, Go, Head, Icon, Pic } from '../components/ui'
+import { Ball, Btn, Disc, Go, Head, Icon, Pic, Shot } from '../components/ui'
 import { COACHES, MEMBERSHIPS, PROGRAMMES } from '../lib/data'
 import { useTitle } from '../lib/title'
 
@@ -39,7 +39,7 @@ function Hero() {
       <div aria-hidden="true" className="absolute bottom-0 left-0 hidden h-[72%] w-[62%] bg-[radial-gradient(ellipse_at_12%_72%,#0f49c4_0%,#1457d9f0_34%,#1457d900_72%)] lg:block" />
       <div data-lift="" className="absolute inset-0">
         <div data-player="" className="absolute left-[14.5%] top-[39%] w-[min(94%,560px)] sm:left-[46%] sm:top-[37%] sm:w-[48%] lg:left-auto lg:right-[2%] lg:top-[27%] lg:w-[min(37%,560px)]">
-          <img src="/img/server-1100.webp" srcSet="/img/server-600.webp 600w,/img/server-1100.webp 1100w,/img/server-1660.webp 1660w" sizes="(min-width:1024px) 37vw, 94vw" alt="A player looking up at the ball, racket back, about to serve" width="1660" height="3067" fetchPriority="high" draggable={false} />
+          <Shot src="/img/server-1100.avif" srcSet="/img/server-600.avif 600w,/img/server-820.avif 820w,/img/server-1100.avif 1100w,/img/server-1660.avif 1660w" sizes="(min-width:1024px) 37vw, (min-resolution: 2.01dppx) 62vw, 94vw" alt="A player looking up at the ball, racket back, about to serve" width="1660" height="3067" fetchPriority="high" draggable={false} />
           <span data-hang="" className="absolute left-[13.5%] top-[-3%] w-[11%] -translate-x-1/2 lg:hidden"><Ball data-toss="" size={96} className="w-full" /></span>
         </div>
       </div>
@@ -235,7 +235,7 @@ function Serve() {
   })
   return (
     <section ref={r} className="card on-blue bg-navy text-white lg:aspect-[1408/940]">
-      <div className="absolute inset-y-0 right-0 w-[54%] overflow-hidden max-lg:hidden"><div className="absolute inset-0" data-zoom=""><img src="/img/serve-1440.webp" loading="lazy" decoding="async" alt="A player at full stretch, just before contact" className="absolute left-0 top-[-16%] w-full max-w-none" /></div><div className="absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-navy to-transparent" /></div>
+      <div className="absolute inset-y-0 right-0 w-[54%] overflow-hidden max-lg:hidden"><div className="absolute inset-0" data-zoom=""><Shot src="/img/serve-1440.avif" loading="lazy" decoding="async" alt="A player at full stretch, just before contact" className="absolute left-0 top-[-16%] w-full max-w-none" /></div><div className="absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-navy to-transparent" /></div>
       <svg className="absolute inset-0 h-full w-full max-lg:hidden" viewBox="0 0 1408 940" fill="none" aria-hidden="true">{DISC.map(d => <g key={d[0]}><path data-path="" d={d[2]} stroke="#fff" strokeOpacity=".6" strokeWidth="1.5" /><g data-dotp=""><circle cx={d[3]} cy={d[4]} r="16" fill="#d5f044" fillOpacity=".25" /><circle cx={d[3]} cy={d[4]} r="8" fill="#d5f044" /></g></g>)}</svg>
       <Pic n="serve" pm={[.36, .4, 1.12]} sizes="100vw" alt="A player at full stretch, just before contact" className="flat h-[430px] lg:hidden"><div className="absolute inset-0 bg-linear-to-b from-navy/80 via-transparent to-navy" /></Pic>
       <div className="in absolute top-8 lg:top-[6%]"><h2 className="t-l" data-lines="">One serve,<br />four disciplines.</h2><p className="t-lead mt-4 max-lg:hidden" data-rise="">Every session works on at least one of them.</p></div>
@@ -308,7 +308,7 @@ export function Final() {
   })
   return (
     <section ref={r} className="card in surface on-blue flex min-h-[620px] flex-col justify-end pb-5 lg:min-h-[clamp(720px,63vw,960px)] lg:pb-12">
-      <img data-shadow="" src="/img/shadow-1700.webp" alt="" className="absolute left-[-60%] top-0 w-[210%] max-w-none lg:left-[21%] lg:w-[80%]" />
+      <Shot data-shadow="" loading="lazy" src="/img/shadow-1700.avif" alt="" className="absolute left-[-60%] top-0 w-[210%] max-w-none lg:left-[21%] lg:w-[80%]" />
       <svg className="absolute right-0 top-0 h-[38%] w-1/2 lg:h-[46%] lg:w-[30%]" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 -6L106 104" stroke="#fff" strokeWidth="14" vectorEffect="non-scaling-stroke" /></svg>
       <Ball data-b="" className="absolute right-6 top-[25%] w-11 lg:right-[6%] lg:top-[13%] lg:w-16" />
       <div className="relative flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between"><h2 className="t-hero max-lg:text-[clamp(46px,13vw,90px)]!" data-lines="">Your next level<br />starts here.</h2>

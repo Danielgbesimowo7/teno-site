@@ -44,6 +44,7 @@ button { cursor: pointer; }
   .wrap { padding-inline: 12px; }
   .space { padding-block: clamp(80px, 11vw, 168px); }
   .surface { background: var(--color-royal) url(/img/surface-1440.webp) center/cover; color: #fff; }
+  @supports (background: image-set(url(a) type('image/avif'))) { .surface { background-image: image-set(url(/img/surface-1440.avif) type('image/avif'), url(/img/surface-1440.webp) type('image/webp')); } }
   .sky { background: #2f7cf6 url(/img/sky-1440.webp) 40% 50%/cover; color: #fff; }
   @media (min-width: 1024px) {
     .page { padding: 16px; gap: 16px; }
@@ -55,9 +56,9 @@ button { cursor: pointer; }
   /* Photos: pos and zoom reproduce the crops set in Figma */
   .pic { position: relative; overflow: hidden; border-radius: 20px; }
   .pic-in { position: absolute; inset: 0; }
-  .pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pm); transform-origin: var(--pm); scale: var(--zm); }
+  .pic img { background: var(--t) var(--pm) / cover; width: 100%; height: 100%; object-fit: cover; object-position: var(--pm); transform-origin: var(--pm); scale: var(--zm); }
   .pic.flat { border-radius: 0; }
-  @media (min-width: 1024px) { .pic { border-radius: 24px; } .pic.flat { border-radius: 0; } .pic img { object-position: var(--p); transform-origin: var(--p); scale: var(--z); } }
+  @media (min-width: 1024px) { .pic { border-radius: 24px; } .pic.flat { border-radius: 0; } .pic img { background-position: var(--p); object-position: var(--p); transform-origin: var(--p); scale: var(--z); } }
   .shade { position: absolute; inset: auto 0 0; pointer-events: none; background: linear-gradient(to bottom, rgb(7 27 53 / 0), rgb(7 27 53 / .88)); }
 
   /* Buttons */

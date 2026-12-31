@@ -1,5 +1,5 @@
 import { Fragment, useLayoutEffect, useRef } from 'react'
-import photos from '../lib/photos.json'
+import { fit, photos } from '../lib/photo'
 import Icon from './icons'
 import { Go } from '../lib/go'
 
@@ -15,17 +15,11 @@ export const Disc = ({ className = '' }) => <span className={`disc ${className}`
 
 /* A photo is cropped and zoomed inside its box, so the width it is really drawn at is only known on the page.
    Each one measures itself and asks for a file with enough pixels to stay sharp. */
-function useSharp(f, n, pos, m) {
+function useSharp(n, pos, m) {
   const ref = useRef(null)
   useLayoutEffect(() => {
-    const img = ref.current; let asked = 0
-    const ask = () => {
-      const z = (matchMedia('(min-width: 1024px)').matches ? pos : m)[2] ?? 1
-      const need = Math.ceil(Math.max(img.offsetWidth, img.offsetHeight * f.w / f.h) * Math.max(1, z))
-      if (!need || need <= asked) return
-      asked = need; img.sizes = need + 'px'
-      if (!img.srcset) img.srcset = f.s.map(s => `/img/${n}-${s}.webp ${s}w`).join(',')
-    }
+    const img = ref.current, f = photos[n]
+    const ask = () => fit(img, n, Math.max(img.offsetWidth, img.offsetHeight * f.w / f.h) * Math.max(1, (matchMedia('(min-width: 1024px)').matches ? pos : m)[2] ?? 1))
     // watch the frame, not only the window: some frames get their size later, from an animation
     ask(); const ro = new ResizeObserver(ask); ro.observe(img)
     return () => ro.disconnect()
@@ -33,16 +27,19 @@ function useSharp(f, n, pos, m) {
   return ref
 }
 
+/* A picture outside a frame: AVIF first, WebP for a browser that cannot show it. */
+export const Shot = ({ src, srcSet, alt = '', ...p }) => <img {...p} alt={alt} draggable={false} srcSet={srcSet} src={src} onError={e => { const i = e.currentTarget; if (i.dataset.old) return; i.dataset.old = 1; i.removeAttribute('srcset'); i.src = src.replace('.avif', '.webp') }} />
+
 /* pos = [x, y, zoom] from the Figma crop; pm is the phone crop when it differs */
 export function Pic({ n, alt = '', pos = [.5, .5, 1], pm, sizes, className = '', reveal = true, eager, drift, children, ...p }) {
-  const f = photos[n], m = pm || pos, at = v => `${v[0] * 100}% ${v[1] * 100}%`, img = useSharp(f, n, pos, m)
+  const f = photos[n], m = pm || pos, at = v => `${v[0] * 100}% ${v[1] * 100}%`, img = useSharp(n, pos, m)
   return (
     <div className={`pic ${className}`} data-photo={reveal ? '' : undefined} {...p}>
       <div className="pic-in" style={{ background: f.c }}>
         <div className="absolute inset-x-0" style={drift ? { top: `-${drift}%`, bottom: `-${drift}%` } : { top: 0, bottom: 0 }} data-drift={drift ? drift / (1 + drift / 50) : undefined}>
-          <img ref={img} width={f.w} height={f.h}
+          <img key={n} ref={img} width={f.w} height={f.h}
             alt={alt} decoding="async" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} draggable={false}
-            style={{ '--p': at(pos), '--z': pos[2] ?? 1, '--pm': at(m), '--zm': m[2] ?? 1 }} />
+            style={{ '--t': `url(data:image/webp;base64,${f.t})`, '--p': at(pos), '--z': pos[2] ?? 1, '--pm': at(m), '--zm': m[2] ?? 1 }} />
         </div>
       </div>
       {children}

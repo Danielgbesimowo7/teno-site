@@ -1,5 +1,6 @@
-import { useCallback, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
+import { loadAhead, photos, warmPhoto } from './photo'
 import { ScrollTrigger, glideTop, isStill, jump } from './motion'
 
 const seen = new Map()
@@ -14,8 +15,9 @@ const flyer = from => { const s = from?.closest('[data-fly-scope]'); return s?.m
 const warmed = new Map()
 const warm = from => {
   const img = flyer(from)?.querySelector('img')
-  if (!img?.srcset || warmed.has(img.srcset)) return
-  const big = new Image(); big.sizes = Math.ceil(Math.max(innerWidth, innerHeight * img.getAttribute('width') / img.getAttribute('height'))) + 'px'; big.srcset = img.srcset; big.decode().catch(() => warmed.delete(img.srcset)); warmed.set(img.srcset, big)
+  const n = img?.dataset.n
+  if (!n || warmed.has(n)) return
+  warmed.set(n, 1); warmPhoto(n, Math.max(innerWidth, innerHeight * photos[n].w / photos[n].h)).catch(() => warmed.delete(n))
 }
 
 // Where the picture itself is drawn on screen, whatever its box, crop and zoom.
@@ -102,5 +104,6 @@ export function ScrollPlace() {
     const t = setTimeout(() => ScrollTrigger.refresh(), 900)
     return () => clearTimeout(t)
   }, [loc.pathname])
+  useEffect(loadAhead, [loc.pathname])
   return null
 }

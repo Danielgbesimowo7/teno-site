@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { glideToEl, gsap, isStill, useMotion } from '../lib/motion'
-import { Ball, Br, Btn, Icon, Logo } from '../components/ui'
+import { Ball, Br, Btn, Icon, Logo, Shot } from '../components/ui'
 import Enquiry from '../components/Enquiry'
 import { MEMBERSHIPS as MS, ROWS } from '../lib/data'
 import { useTitle } from '../lib/title'
@@ -22,7 +22,7 @@ const LOOK = {
   club: 'bg-navy text-white', performance: 'surface text-white', junior: 'bg-linear-to-br from-white to-[#dce8fb] text-ink', private: 'bg-linear-to-b from-electric to-royal text-white',
 }
 const Art = ({ id }) => id === 'club' ? <svg viewBox="0 0 300 440" className="absolute inset-0 h-full w-full" fill="none" stroke="#3987ff" strokeWidth="3" aria-hidden="true"><path d="M44 400V104H256V400M70 400V104M230 400V104M70 230H230M150 230V400" /><path d="M0 330h300v110H0z" fill="#071b35" stroke="none" opacity=".72" /></svg>
-  : id === 'performance' ? <><img src="/img/shadow-1700.webp" alt="" className="absolute left-[-62%] top-[10%] w-[230%] max-w-none" /><svg className="absolute right-0 top-0 h-1/3 w-2/5" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M-1 -1L11 11" stroke="#fff" strokeWidth="9" vectorEffect="non-scaling-stroke" /></svg><i className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-navy/60 to-transparent" /></>
+  : id === 'performance' ? <><Shot src="/img/shadow-1700.avif" alt="" className="absolute left-[-62%] top-[10%] w-[230%] max-w-none" /><svg className="absolute right-0 top-0 h-1/3 w-2/5" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M-1 -1L11 11" stroke="#fff" strokeWidth="9" vectorEffect="non-scaling-stroke" /></svg><i className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-navy/60 to-transparent" /></>
   : id === 'junior' ? <Ball size={720} className="absolute -right-[16%] top-[26%] w-[76%]" />
   : <><svg viewBox="0 0 300 440" className="absolute inset-0 h-full w-full" fill="none" stroke="#fff" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map(i => <path key={i} strokeWidth="1.8" opacity={.9 - i * .1} d={`M-20 ${230 + i * 17}Q150 ${60 + i * 26} 320 ${230 + i * 17}`} />)}</svg><Ball size={96} className="absolute left-[46%] top-[29%] w-7" /></>
 
@@ -132,7 +132,7 @@ function Join({ plan, topic, setTopic }) {
   })
   return (
     <section ref={r} id="join" className="card in surface on-blue pb-3 pt-10 max-lg:px-2.5! lg:grid lg:min-h-[900px] lg:grid-cols-[1fr_680px] lg:gap-10 lg:pb-12 lg:pt-12">
-      <img data-shadow="" src="/img/shadow-1700.webp" alt="" loading="lazy" className="absolute left-[-13%] top-[16%] w-[71%] max-w-none max-lg:hidden" /><i data-court="" className="absolute inset-y-0 left-[39%] w-[18px] bg-white max-lg:hidden" />
+      <Shot data-shadow="" src="/img/shadow-1700.avif" alt="" loading="lazy" className="absolute left-[-13%] top-[16%] w-[71%] max-w-none max-lg:hidden" /><i data-court="" className="absolute inset-y-0 left-[39%] w-[18px] bg-white max-lg:hidden" />
       <h2 className="t-xl relative max-lg:mb-7 max-lg:px-2.5" data-lines="">Your place<br />is on court.</h2>
       <div className="relative lg:self-center" data-rise=""><Enquiry topic={topic} onTopic={setTopic} plan={plan} top={
         <div className="flex items-center justify-between gap-3 rounded-[16px] bg-ice px-4 py-3.5"><p className="t-label flex items-center gap-3"><Icon n="TickCircle" className="flex-none text-royal" /><span key={plan.id} className="animate-[vt-in_.5s_ease-out_both]">{plan.name}, from ${plan.price} {plan.per}</span></p><button type="button" className="t-label link -my-3 py-3 text-royal after:bottom-2!" onClick={() => glideToEl(document.getElementById('plans'))}>Change</button></div>} /></div>
