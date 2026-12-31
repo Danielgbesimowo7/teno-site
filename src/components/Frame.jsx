@@ -119,7 +119,7 @@ export function Footer() {
         </div>
       </div>
       <div data-word="" className="mt-14 lg:mt-20"><Logo className="block h-auto w-full overflow-hidden pt-px" /></div>
-      <p className="t-small mt-12 opacity-80 lg:mt-20">© 2026 Teno Tennis &amp; Performance Club. Concept project with illustrative content.</p>
+      <p className="t-small mt-12 opacity-80 lg:mt-20">© 2026 Teno Tennis &amp; Performance Club.</p>
     </footer>
   )
 }

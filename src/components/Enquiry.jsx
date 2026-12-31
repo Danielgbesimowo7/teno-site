@@ -38,7 +38,6 @@ export default function Enquiry({ topic, onTopic, programme, plan, full, top }) 
   return (
     <div ref={box} className="relative w-full overflow-hidden rounded-[22px] bg-white text-ink lg:rounded-[28px]">
       <form ref={form} noValidate onSubmit={handleSubmit(go, miss)} inert={state === 'sent' || undefined} aria-busy={busy} className="flex flex-col gap-5 p-5 lg:p-9">
-        {isDemo && <p className="t-small rounded-[16px] bg-ice px-5 py-4"><b className="t-label block">This form is a demo.</b>Try it freely. Nothing you type is sent or saved.</p>}
         {top}
         <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-glide ${note ? 'grid-rows-[1fr]' : '-mb-5 grid-rows-[0fr] opacity-0'}`} aria-live="polite"><div className="overflow-hidden"><div data-note="" tabIndex={-1} className="rounded-[16px] bg-alert/8 px-5 py-4 outline-none">{note && <><p className="t-label text-alert">{note[0]}</p><p className="t-small">{note[1]}</p></>}</div></div></div>
         <fieldset disabled={busy} className={`flex min-w-0 flex-col gap-5 transition-opacity duration-300 ${busy ? 'opacity-45' : ''}`}>
