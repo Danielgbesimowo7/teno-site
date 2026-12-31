@@ -44,7 +44,7 @@ if (set === 'form') {
   await p.type('#name', 'Amara Bello'); await p.type('#email', 'amara@example'); await p.type('#phone', '+1 555 0142'); await p.type('#message', 'My son is 12 and plays twice a week.'); await click('form [type=submit]'); await z(500); ok('email ending asked for', (await p.$eval('#email-e', e => e.textContent)).includes('ending'))
   await p.type('#email', '.com'); await click('[role=group] button', 1); await z(1000); ok('court changes the form', await p.$eval('#topic', e => e.value) === 'Private coaching', await p.$eval('#topic', e => e.value))
   await p.setOfflineMode(true); await click('form [type=submit]'); await z(600); await p.screenshot({ path: 'shots/s-failed.png' }); ok('failure keeps words', (await p.$eval('#name', e => e.value)) === 'Amara Bello' && (await p.$eval('[data-note]', e => e.textContent)).includes('did not go')); await p.setOfflineMode(false)
-  await click('form [type=submit]'); await z(900); await p.screenshot({ path: 'shots/s-sending.png' }); await z(3600); await p.screenshot({ path: 'shots/s-sent.png' }); ok('sent', (await p.evaluate(() => document.body.innerText)).includes("Idris will reply to amara@example.com"))
+  await click('form [type=submit]'); await z(900); await p.screenshot({ path: 'shots/s-sending.png' }); await z(3600); await p.screenshot({ path: 'shots/s-sent.png' }); ok('sent', (await p.evaluate(() => document.body.innerText)).includes("nothing was sent. In a real club, Idris would reply to amara@example.com"))
 }
 if (set === 'phone') {
   await size(390, 844); await open('/')

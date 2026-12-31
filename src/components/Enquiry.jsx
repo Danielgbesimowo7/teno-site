@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { gsap, isStill } from '../lib/motion'
-import { sendEnquiry } from '../lib/enquiry'
+import { isDemo, sendEnquiry } from '../lib/enquiry'
 import { Ball, Btn, Icon } from './ui'
 import { COACHES, PROGRAMMES, TOPICS } from '../lib/data'
 
@@ -38,6 +38,7 @@ export default function Enquiry({ topic, onTopic, programme, plan, full, top }) 
   return (
     <div ref={box} className="relative w-full overflow-hidden rounded-[22px] bg-white text-ink lg:rounded-[28px]">
       <form ref={form} noValidate onSubmit={handleSubmit(go, miss)} inert={state === 'sent' || undefined} aria-busy={busy} className="flex flex-col gap-5 p-5 lg:p-9">
+        {isDemo && <p className="t-small rounded-[16px] bg-ice px-5 py-4"><b className="t-label block">This form is a demo.</b>Try it freely. Nothing you type is sent or saved.</p>}
         {top}
         <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-glide ${note ? 'grid-rows-[1fr]' : '-mb-5 grid-rows-[0fr] opacity-0'}`} aria-live="polite"><div className="overflow-hidden"><div data-note="" tabIndex={-1} className="rounded-[16px] bg-alert/8 px-5 py-4 outline-none">{note && <><p className="t-label text-alert">{note[0]}</p><p className="t-small">{note[1]}</p></>}</div></div></div>
         <fieldset disabled={busy} className={`flex min-w-0 flex-col gap-5 transition-opacity duration-300 ${busy ? 'opacity-45' : ''}`}>
@@ -81,7 +82,7 @@ function Sent({ sent }) {
     <div ref={r} tabIndex={-1} role="status" className="on-blue absolute inset-0 bg-navy text-white flex flex-col justify-between p-6 outline-none lg:p-9">
       <p className="t-xl overflow-hidden pb-[.15em]"><span data-up="" className="block">It's in.</span></p>
       <div><div className="relative -mx-6 h-2 lg:-mx-9"><i data-line="" className="absolute inset-0 bg-white" /><i data-hit="" className="absolute right-[calc(20%+12px)] top-0 h-2.5 w-[72px] rounded-full bg-electric" /><Ball data-b="" className="absolute bottom-1.5 right-[20%] w-24" /></div>
-        <p data-in="" className="t-lead mb-8 mt-10 max-w-[20em] wrap-anywhere">{c ? c.first : 'A coach'} will reply to {email} within two days.</p><div data-in="">{c ? <Btn to={'/coaches/' + c.slug} kind="white">Read about {c.first}</Btn> : <Btn to="/coaches" kind="white">Meet the coaches</Btn>}</div></div>
+        <p data-in="" className="t-lead mb-8 mt-10 max-w-[20em] wrap-anywhere">{isDemo ? `This is a demo, so nothing was sent. In a real club, ${c ? c.first : 'a coach'} would reply to ${email} within two days.` : `${c ? c.first : 'A coach'} will reply to ${email} within two days.`}</p><div data-in="">{c ? <Btn to={'/coaches/' + c.slug} kind="white">Read about {c.first}</Btn> : <Btn to="/coaches" kind="white">Meet the coaches</Btn>}</div></div>
     </div>
   )
 }
