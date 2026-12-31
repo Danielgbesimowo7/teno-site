@@ -1,0 +1,10 @@
+// How many real photo pixels sit behind each screen pixel. Below 1 is soft.
+import puppeteer from 'puppeteer-core'
+import fs from 'fs'
+const pages = ',club,programmes,programmes/elite-performance,programmes/competitive-development,programmes/junior-performance,programmes/private-coaching,programmes/athletic-conditioning,coaches,coaches/marco-vidal,coaches/elena-ruiz,coaches/idris-kane,membership,contact'.split(',')
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true }), all = []
+await Promise.all([[1440, 900, 1], [1440, 900, 2], [1920, 1080, 1], [390, 844, 3]].map(async ([w, h, d]) => { const c = await b.createBrowserContext(), p = await c.newPage(); await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); await p.setViewport({ width: w, height: h, deviceScaleFactor: d })
+  for (const u of pages) { await p.goto('http://localhost:5199/' + u, { waitUntil: 'load' }); await p.evaluate(async () => { document.querySelectorAll('img').forEach(i => { i.loading = 'eager' }); await Promise.all([...document.images].map(i => i.decode().catch(() => {}))) })
+    all.push(...(await p.evaluate(() => [...document.images].filter(i => i.offsetParent && i.offsetWidth > 60).map(i => { const r = i.getBoundingClientRect(), s = Math.max(r.width / i.naturalWidth, r.height / i.naturalHeight), f = i.currentSrc.split('/').pop(), m = f.match(/-(\d+)\.webp$/), real = m ? +m[1] : i.naturalWidth; return { f, need: Math.round(i.naturalWidth * s * devicePixelRatio), real } }))).map(x => ({ ...x, v: `${w}@${d}`, u }))) } }))
+await b.close(); const by = {}; for (const a of all) { const n = a.f.replace(/-\d+\.webp$/, ''), r = a.real / a.need, k = (by[n] ||= {}); if (!k[a.v] || r < k[a.v].r) k[a.v] = { r, ...a } }
+fs.writeFileSync('shots/sharp.json', JSON.stringify(by)); for (const [n, k] of Object.entries(by).sort((a, b) => Math.min(...Object.values(a[1]).map(x => x.r)) - Math.min(...Object.values(b[1]).map(x => x.r)))) console.log(n.padEnd(12), Object.entries(k).map(([v, x]) => `${v} ${x.r.toFixed(2)} (${x.real}/${x.need} /${x.u})`).join('  '))
